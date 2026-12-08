@@ -35,16 +35,26 @@
           enabled = true;
         };
 
+        # Lock file maintenance is due on every run because force.schedule below
+        # lifts all schedules.
         lockFileMaintenance = {
           enabled = true;
-          schedule = ["* 4 * * 1,4"];
         };
 
         semanticCommits = "enabled";
 
         platformCommit = "enabled";
-        platformAutomerge = true;
-        automergeStrategy = "squash";
+        platformAutomerge = false;
+
+        # Every merge needs green checks and an independent review of the exact
+        # head commit, so Renovate only opens PRs. Renovate applies `force`
+        # after every config merge (repository config, presets, package rules,
+        # lock file maintenance), so `automerge` and schedules set in the
+        # repositories cannot switch merging back on or skip the weekly run.
+        force = {
+          automerge = false;
+          schedule = [];
+        };
       };
     in {
       default = pkgs.writeShellScriptBin "renovate" ''

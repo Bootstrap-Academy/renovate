@@ -3,9 +3,9 @@
 
   "extends": ["config:recommended"],
 
-  "automerge": true,
+  "automerge": false,
 
   "lockFileMaintenance": {
-    "automerge": true
+    "automerge": false
   }
 }
