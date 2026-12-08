@@ -35,11 +35,10 @@
           enabled = true;
         };
 
-        # The workflow runs once a week (Wednesday 00:00 UTC), so lock file
-        # maintenance has to be due on Wednesday as well.
+        # Lock file maintenance is due on every run because force.schedule below
+        # lifts all schedules.
         lockFileMaintenance = {
           enabled = true;
-          schedule = ["* 0-5 * * 3"];
         };
 
         semanticCommits = "enabled";
