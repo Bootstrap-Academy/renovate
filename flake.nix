@@ -35,16 +35,27 @@
           enabled = true;
         };
 
+        # The workflow runs once a week (Wednesday 00:00 UTC), so lock file
+        # maintenance has to be due on Wednesday as well.
         lockFileMaintenance = {
           enabled = true;
-          schedule = ["* 4 * * 1,4"];
+          schedule = ["* 0-5 * * 3"];
         };
 
         semanticCommits = "enabled";
 
         platformCommit = "enabled";
-        platformAutomerge = true;
-        automergeStrategy = "squash";
+        platformAutomerge = false;
+
+        # Every merge needs green checks and an independent review of the exact
+        # head commit, so Renovate only opens PRs. Renovate applies `force`
+        # after every config merge (repository config, presets, package rules,
+        # lock file maintenance), so `automerge` and schedules set in the
+        # repositories cannot switch merging back on or skip the weekly run.
+        force = {
+          automerge = false;
+          schedule = [];
+        };
       };
     in {
       default = pkgs.writeShellScriptBin "renovate" ''
